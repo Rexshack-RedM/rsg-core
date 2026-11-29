@@ -330,5 +330,15 @@
     "ui_next_paycheck": "Επόμενη πληρωμή σε %s",
     "ui_on_duty_count": "Σε υπηρεσία τώρα: %s",
     "adm_ui_default_grade_member": "Υπάλληλος",
-    "adm_ui_default_grade_boss": "Αφεντικό"
+    "adm_ui_default_grade_boss": "Αφεντικό",
+    "ragdoll.title": "Ragdoll",
+    "ragdoll.key": "Εναλλαγή ragdoll",
+    "ragdoll.command_help": "Ragdoll για να βγείτε από κολλημένο animation (ξανά για να σηκωθείτε)",
+    "ragdoll.cooldown": "Περιμένετε %s δευτερόλεπτα πριν ξαναχρησιμοποιήσετε το ragdoll",
+    "ragdoll.blocked_now": "Δεν μπορείτε να κάνετε ragdoll τώρα",
+    "ragdoll.blocked_dead": "Δεν μπορείτε να κάνετε ragdoll όσο είστε νεκρός",
+    "ragdoll.blocked_restrained": "Δεν μπορείτε να κάνετε ragdoll όσο είστε δεμένος ή σας κρατούν",
+    "ragdoll.blocked_water": "Δεν μπορείτε να κάνετε ragdoll ενώ κολυμπάτε",
+    "ragdoll.blocked_vehicle": "Δεν μπορείτε να κάνετε ragdoll μέσα σε όχημα",
+    "ragdoll.blocked_mounted": "Δεν μπορείτε να κάνετε ragdoll πάνω σε άλογο"
 }

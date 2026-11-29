@@ -192,3 +192,22 @@ RSGConfig.Ban = {
 
 -- rsg-log channel used for admin command audit logs
 RSGConfig.AdminLogChannel = 'admin'
+
+-- Ragdoll toggle so players can get out of stuck animations (client/ragdoll.lua)
+RSGConfig.Ragdoll = {
+    Enabled = true,                 -- false: no command or key
+    Command = 'ragdoll',      -- chat command, always available
+    UseKeyMapping = true,     -- true: rebindable key (rsg-core RegisterKey). false: poll the key every frame
+    Key = 'K',                -- default key name; '' = unbound (key mapping only)
+
+    MaxDuration = 10000,      -- ms before the player gets up automatically (0 = until pressed again)
+    MinDuration = 1000,       -- ms before the player is allowed to get up
+    Cooldown = 5000,          -- ms after getting up before ragdolling again
+
+    ClearTasks = true,        -- cancel the current animation/scenario (this is what frees stuck players)
+    DetachFromObjects = true, -- detach the player from a prop they are stuck to
+    Unfreeze = false,         -- also unfreeze the player. WARNING: this bypasses admin and script freezes
+    ResetInvBusy = true,      -- clear the inv_busy state a stuck animation can leave behind
+
+    AllowMounted = false,     -- allow while on a horse (throws the rider off)
+}

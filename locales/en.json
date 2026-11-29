@@ -330,5 +330,15 @@
     "ui_next_paycheck": "Next paycheck in %s",
     "ui_on_duty_count": "On duty now: %s",
     "adm_ui_default_grade_member": "Employee",
-    "adm_ui_default_grade_boss": "Boss"
+    "adm_ui_default_grade_boss": "Boss",
+    "ragdoll.title": "Ragdoll",
+    "ragdoll.key": "Toggle ragdoll",
+    "ragdoll.command_help": "Ragdoll to get out of a stuck animation (use again to get up)",
+    "ragdoll.cooldown": "Wait %s seconds before using ragdoll again",
+    "ragdoll.blocked_now": "You cannot ragdoll right now",
+    "ragdoll.blocked_dead": "You cannot ragdoll while dead",
+    "ragdoll.blocked_restrained": "You cannot ragdoll while restrained or held",
+    "ragdoll.blocked_water": "You cannot ragdoll while swimming",
+    "ragdoll.blocked_vehicle": "You cannot ragdoll in a vehicle",
+    "ragdoll.blocked_mounted": "You cannot ragdoll while on a horse"
 }

@@ -5,6 +5,7 @@ local exported = {
     'GetGroundZCoord', 'GetCardinalDirection', 'GetCurrentTime',
     'TriggerCallback', 'AwaitCallback', 'CreateClientCallback',
     'RegisterKey', 'UnregisterKey',
+    'IsRagdolling', 'StopRagdoll', 'SetRagdollBlocked',
 }
 
 for i = 1, #exported do

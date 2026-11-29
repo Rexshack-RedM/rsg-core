@@ -330,5 +330,15 @@
     "ui_next_paycheck": "Prochaine paie dans %s",
     "ui_on_duty_count": "En service : %s",
     "adm_ui_default_grade_member": "Employé",
-    "adm_ui_default_grade_boss": "Patron"
+    "adm_ui_default_grade_boss": "Patron",
+    "ragdoll.title": "Ragdoll",
+    "ragdoll.key": "Activer/désactiver le ragdoll",
+    "ragdoll.command_help": "Ragdoll pour sortir d’une animation bloquée (réutilisez pour vous relever)",
+    "ragdoll.cooldown": "Attendez %s secondes avant de réutiliser le ragdoll",
+    "ragdoll.blocked_now": "Vous ne pouvez pas utiliser le ragdoll pour le moment",
+    "ragdoll.blocked_dead": "Vous ne pouvez pas utiliser le ragdoll en étant mort",
+    "ragdoll.blocked_restrained": "Vous ne pouvez pas utiliser le ragdoll en étant entravé ou tenu",
+    "ragdoll.blocked_water": "Vous ne pouvez pas utiliser le ragdoll en nageant",
+    "ragdoll.blocked_vehicle": "Vous ne pouvez pas utiliser le ragdoll dans un véhicule",
+    "ragdoll.blocked_mounted": "Vous ne pouvez pas utiliser le ragdoll à cheval"
 }

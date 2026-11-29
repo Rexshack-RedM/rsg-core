@@ -5,7 +5,7 @@ game 'rdr3'
 lua54 'yes'
 
 description 'rsg-core'
-version '3.7.0'
+version '3.8.0'
 
 shared_scripts {
     'shared/table.lua',
@@ -51,6 +51,7 @@ client_scripts {
     'client/progress.lua',
     'client/prompts.lua',
     'client/keys.lua',
+    'client/ragdoll.lua',
     'client/pvp.lua',
     'client/death.lua',
     'client/multijob.lua',

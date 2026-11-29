@@ -330,5 +330,15 @@
     "ui_next_paycheck": "Volgende loon over %s",
     "ui_on_duty_count": "Nu in dienst: %s",
     "adm_ui_default_grade_member": "Medewerker",
-    "adm_ui_default_grade_boss": "Baas"
+    "adm_ui_default_grade_boss": "Baas",
+    "ragdoll.title": "Ragdoll",
+    "ragdoll.key": "Ragdoll aan/uit",
+    "ragdoll.command_help": "Ragdoll om uit een vastgelopen animatie te komen (nogmaals om op te staan)",
+    "ragdoll.cooldown": "Wacht %s seconden voordat je ragdoll opnieuw gebruikt",
+    "ragdoll.blocked_now": "Je kunt nu geen ragdoll gebruiken",
+    "ragdoll.blocked_dead": "Je kunt geen ragdoll gebruiken als je dood bent",
+    "ragdoll.blocked_restrained": "Je kunt geen ragdoll gebruiken terwijl je geboeid bent of wordt vastgehouden",
+    "ragdoll.blocked_water": "Je kunt geen ragdoll gebruiken tijdens het zwemmen",
+    "ragdoll.blocked_vehicle": "Je kunt geen ragdoll gebruiken in een voertuig",
+    "ragdoll.blocked_mounted": "Je kunt geen ragdoll gebruiken op een paard"
 }

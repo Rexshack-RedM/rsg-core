@@ -1,6 +1,6 @@
 # rsg-core Developer Documentation
 
-> Version **3.7.0** · RedM · Lua 5.4 · Depends only on `oxmysql`
+> Version **3.8.0** · RedM · Lua 5.4 · Depends only on `oxmysql`
 > rsg-core has no **ox_lib** dependency and no ox_lib compatibility code: notifications, callbacks, progress bars, text UI, prompts, locales, `require` and asset loaders are all built in.
 
 ---
@@ -746,6 +746,7 @@ Signature: `Add(name, help, arguments, argsrequired, callback, permission?)`. Ch
 | `/jobadmin` | admin (configurable) | Job definition editor NUI |
 | `/removejob` | admin | Remove a job from a player |
 | `/job`, `/gang`, `/myjobs`, `/id`, `/cid`, `/ooc`, `/me` | user | |
+| `/ragdoll` | user | Toggle ragdoll to leave a stuck animation (`RSGConfig.Ragdoll`) |
 | `/claimmoney` | user | Collect held payouts (5 second cooldown) |
 | `/playtime [target]` | user | Own playtime; a target needs `admin` |
 | `/transactions <id\|citizenid> [count]` | admin | Recent transactions, max 30 |
@@ -1187,6 +1188,23 @@ local item = RSGCore.Shared.Items['bandage']              -- shared item definit
 | `Progress` | CancelKey `0x8CC9CD42` (X), CancelLabel | |
 | `ClientWritableMetadata` | hunger, thirst, cleanliness, stress, health, armor | |
 
+`RSGConfig.Ragdoll` (in `shared/config.lua`):
+
+| Key | Default | Description |
+|---|---|---|
+| `Enabled` | `true` | `false` removes the command and key (exports remain) |
+| `Command` | `'ragdoll'` | Chat command |
+| `UseKeyMapping` | `true` | Rebindable key; `false` polls the key |
+| `Key` | `'K'` | Default key; `''` = unbound (key mapping only). `K` is not in `RSGShared.Keybinds`, so choose another key if `UseKeyMapping = false` |
+| `MaxDuration` | `10000` | Auto get-up in ms; `0` = until pressed again |
+| `MinDuration` | `1000` | Minimum ms before getting up |
+| `Cooldown` | `5000` | ms between uses |
+| `ClearTasks` | `true` | Cancel the current animation or scenario |
+| `DetachFromObjects` | `true` | Detach from props |
+| `Unfreeze` | `false` | Unfreeze the player. Bypasses admin and script freezes |
+| `ResetInvBusy` | `true` | Clear the `inv_busy` state, whichever script set it |
+| `AllowMounted` | `false` | Allow on horseback |
+
 `shared/multijob.lua` (`RSGConfig.MultiJob`): `MaxJobs = 3`, `JobSwitchCooldown = 3000`, `Key = ''` (default `/myjobs` key, unbound), `Admin = { Command = 'jobadmin', Permission = 'admin' }`, `JobIcons` (see §9).
 
 `shared/main.lua` (`RSGShared.StarterItems`): items given to new characters, `{ bread = { amount = 5, item = 'bread' }, water = { amount = 5, item = 'water' } }`.
@@ -1364,6 +1382,9 @@ exports['rsg-core']:GetPlayer(src).Functions.SetJob('lawman', 1)
 | `createPrompt`, `createPromptGroup`, `deletePrompt`, `deletePromptGroup`, `getPrompt`, `getPromptGroup` | Section 18. Prompts are removed automatically when the creating resource stops |
 | `RequestModel`, `RequestAnimDict`, `RequestAnimSet`, `RequestNamedPtfxAsset`, `RequestStreamedTextureDict` | `fn(name, timeout?)` loads with a timeout in ms and returns the hash (model) or the name (dict/set/asset) |
 | `TriggerCallback`, `AwaitCallback`, `CreateClientCallback` | Section 5 |
+| `IsRagdolling()` | `true` while the core ragdoll is holding the player down (not other ragdolls) |
+| `StopRagdoll()` | Ends it and starts the cooldown |
+| `SetRagdollBlocked(state)` | Blocks or unblocks for the calling resource and ends an active ragdoll when blocking. Cleared if that resource stops. Use the export, not the core object, so the caller is identified |
 | `GenerateCSRFToken()` | Returns a token; validate it from your NUI through the `validateCSRF` NUI callback |
 
 ```lua
@@ -1413,6 +1434,8 @@ RegisterNetEvent('RSGCore:Client:OnJobUpdate', function(job) print(job.name, job
 ---
 
 ## 26. Security Notes
+
+Ragdoll: all block checks run on the client, so they stop normal players, not modified clients; it gives no money or items. Scripts that hold players with an animation only must call `SetRagdollBlocked(true)`, or ragdoll cancels it. rsg-lawman counts a ragdolled player as restrained, so they can be searched.
 
 - **Never trust the client.** Do money, items and job checks on the server inside the event/callback, using `source`.
 - Clients can only set metadata keys whitelisted in `RSGConfig.ClientWritableMetadata`.
@@ -2155,6 +2178,7 @@ RSGCore.Debug({ job = RSGCore.PlayerData.job })  -- F8 console
 | `server/multijob/*` | Job registry, player job lists, admin menu, webhooks (`sv_config.lua` holds URLs, server only) |
 | `client/main.lua`, `functions.lua`, `lib.lua`, `events.lua` | Client core, helpers, loaders, events |
 | `client/drawtext.lua`, `progress.lua`, `prompts.lua`, `keys.lua` | UI helpers |
+| `client/ragdoll.lua` | Ragdoll toggle (client only, nothing saved) |
 | `client/pvp.lua`, `death.lua`, `multijob.lua`, `api.lua` | PVP, death reports, job menus, exports |
 | `client/zones.lua`, `points.lua` | Included by other resources, not run inside rsg-core |
 | `html/` | Notifications, text UI, progress; `html/multijob/` the job menus |
@@ -2260,6 +2284,8 @@ TriggerClientEvent('rsg-core:client:HideText', src)
 | Old `rsg-multijob` errors | Remove that resource; rsg-core provides it |
 | Kills report no killer | Expected for kills from a horse or wagon, with PVP off, out of range, or when the killer does not confirm in time |
 | No `/transactions` rows | `Transactions.Enabled` is false, or the rows are older than `RetentionDays` |
+| Ragdoll key does nothing | Check the game's key settings and `RSGConfig.Ragdoll.Enabled`; test `/ragdoll` |
+| Still stuck after ragdoll | Another script froze the player or replays the animation. `Ragdoll.Unfreeze = true` helps with freezes but bypasses admin freezes |
 | Progress bar returns `false` at once | Another one is running, `duration` is missing, or the ped is dead, ragdolled, swimming, falling or cuffed without the matching `allow*` option |
 | Discord job logs missing | URL blank or event disabled in `sv_config.lua`; the console shows webhook errors |
 

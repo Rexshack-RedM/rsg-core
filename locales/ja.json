@@ -330,5 +330,15 @@
     "ui_next_paycheck": "次の給料まで %s",
     "ui_on_duty_count": "勤務中: %s人",
     "adm_ui_default_grade_member": "従業員",
-    "adm_ui_default_grade_boss": "ボス"
+    "adm_ui_default_grade_boss": "ボス",
+    "ragdoll.title": "ラグドール",
+    "ragdoll.key": "ラグドール切り替え",
+    "ragdoll.command_help": "ラグドールで固まったアニメーションから抜け出します（もう一度使うと起き上がります）",
+    "ragdoll.cooldown": "ラグドールを再使用するまで%s秒待ってください",
+    "ragdoll.blocked_now": "今はラグドールを使えません",
+    "ragdoll.blocked_dead": "死亡中はラグドールを使えません",
+    "ragdoll.blocked_restrained": "拘束中や掴まれている間はラグドールを使えません",
+    "ragdoll.blocked_water": "水泳中はラグドールを使えません",
+    "ragdoll.blocked_vehicle": "乗り物の中ではラグドールを使えません",
+    "ragdoll.blocked_mounted": "乗馬中はラグドールを使えません"
 }

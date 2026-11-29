@@ -2,7 +2,7 @@
 
 # rsg-core
 
-> Version **3.7.0**
+> Version **3.8.0**
 
 The core framework for RSG RedM servers: players, characters, money, jobs (with built-in multi-job), gangs, permissions, commands, callbacks, notifications and shared data.
 
@@ -65,6 +65,7 @@ add_principal identifier.license:xxxxxxxx rsgcore.god
 | `/job` `/gang` `/id` `/cid` | user | Show your job, gang, server id, citizen id |
 | `/ooc [msg]` `/me [msg]` | user | Proximity OOC chat / 3D emote text |
 | `/myjobs` | user | Open your jobs menu (switch / leave jobs, toggle duty, on-duty counts, next paycheck). A key can be bound in the game's key settings |
+| `/ragdoll` | user | Ragdoll to get out of a stuck animation; use again to get up (rebindable key, default **K**) |
 | `/claimmoney` | user | Collect money that could not be delivered |
 | `/playtime [target]` | user | Your playtime; admins can look up a server ID or citizen ID |
 | `/transactions [id \| citizenid] [count]` | admin | Recent money changes (up to 30) |
@@ -127,6 +128,14 @@ Server API (`RSGCore.Functions.*` and `exports['rsg-core']:*`, `id` = server id 
 | `SaveJobDefinition(def)` / `DeleteJobDefinition(name)` | create/update or delete a job at runtime (no restart needed) |
 
 `AddJob` / `UpdateJob` / `RemoveJob` on rsg-core are for job *definitions*, not player jobs. Old `exports['rsg-multijob']:*` calls and `rsg-multijob:*` events still work because rsg-core `provide`s rsg-multijob.
+
+### Ragdoll
+`/ragdoll` or the key (default **K**, rebindable in the game's key settings) cancels a stuck animation or scenario and detaches the player from props. It is blocked while dead, cuffed, hogtied, lassoed, escorted or carried, swimming, in a vehicle and (by default) mounted. Settings: `RSGConfig.Ragdoll`. If you used the `rsg-ragdoll` resource, remove it.
+
+```lua
+exports['rsg-core']:SetRagdollBlocked(true)  -- client: block during your minigame
+exports['rsg-core']:SetRagdollBlocked(false)
+```
 
 ### Cron scheduler
 Replaces `lib.cron.new` with the same arguments (server side).

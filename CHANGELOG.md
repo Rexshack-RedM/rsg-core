@@ -2,6 +2,12 @@
 
 All notable changes to rsg-core. Newest first.
 
+## 3.8.0
+
+### Added
+- **Ragdoll toggle** (`/ragdoll` and a rebindable key) so players can get out of stuck animations, with `RSGConfig.Ragdoll`. Client exports `IsRagdolling`, `StopRagdoll` and `SetRagdollBlocked`.
+- 10 new locale keys in all 11 languages.
+
 ## 3.7.0
 
 ### Added

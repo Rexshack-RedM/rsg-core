@@ -330,5 +330,15 @@
     "ui_next_paycheck": "Următorul salariu în %s",
     "ui_on_duty_count": "În tură acum: %s",
     "adm_ui_default_grade_member": "Angajat",
-    "adm_ui_default_grade_boss": "Șef"
+    "adm_ui_default_grade_boss": "Șef",
+    "ragdoll.title": "Ragdoll",
+    "ragdoll.key": "Comută ragdoll",
+    "ragdoll.command_help": "Ragdoll pentru a ieși dintr-o animație blocată (folosește din nou ca să te ridici)",
+    "ragdoll.cooldown": "Așteaptă %s secunde înainte de a folosi din nou ragdoll",
+    "ragdoll.blocked_now": "Nu poți folosi ragdoll acum",
+    "ragdoll.blocked_dead": "Nu poți folosi ragdoll când ești mort",
+    "ragdoll.blocked_restrained": "Nu poți folosi ragdoll când ești imobilizat sau ținut",
+    "ragdoll.blocked_water": "Nu poți folosi ragdoll în timp ce înoți",
+    "ragdoll.blocked_vehicle": "Nu poți folosi ragdoll într-un vehicul",
+    "ragdoll.blocked_mounted": "Nu poți folosi ragdoll pe cal"
 }

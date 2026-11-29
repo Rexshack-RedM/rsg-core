@@ -330,5 +330,15 @@
     "ui_next_paycheck": "Следующая зарплата через %s",
     "ui_on_duty_count": "Сейчас на службе: %s",
     "adm_ui_default_grade_member": "Сотрудник",
-    "adm_ui_default_grade_boss": "Начальник"
+    "adm_ui_default_grade_boss": "Начальник",
+    "ragdoll.title": "Рэгдолл",
+    "ragdoll.key": "Вкл/выкл рэгдолл",
+    "ragdoll.command_help": "Рэгдолл, чтобы выйти из зависшей анимации (повторите, чтобы встать)",
+    "ragdoll.cooldown": "Подождите %s сек. перед повторным использованием рэгдолла",
+    "ragdoll.blocked_now": "Сейчас нельзя использовать рэгдолл",
+    "ragdoll.blocked_dead": "Нельзя использовать рэгдолл, пока вы мертвы",
+    "ragdoll.blocked_restrained": "Нельзя использовать рэгдолл, пока вы связаны или вас удерживают",
+    "ragdoll.blocked_water": "Нельзя использовать рэгдолл во время плавания",
+    "ragdoll.blocked_vehicle": "Нельзя использовать рэгдолл в транспорте",
+    "ragdoll.blocked_mounted": "Нельзя использовать рэгдолл верхом на лошади"
 }

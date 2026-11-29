@@ -330,5 +330,15 @@
     "ui_next_paycheck": "Następna wypłata za %s",
     "ui_on_duty_count": "Teraz na służbie: %s",
     "adm_ui_default_grade_member": "Pracownik",
-    "adm_ui_default_grade_boss": "Szef"
+    "adm_ui_default_grade_boss": "Szef",
+    "ragdoll.title": "Ragdoll",
+    "ragdoll.key": "Przełącz ragdoll",
+    "ragdoll.command_help": "Ragdoll, aby wyjść z zablokowanej animacji (użyj ponownie, aby wstać)",
+    "ragdoll.cooldown": "Odczekaj %s s, zanim ponownie użyjesz ragdolla",
+    "ragdoll.blocked_now": "Nie możesz teraz użyć ragdolla",
+    "ragdoll.blocked_dead": "Nie możesz użyć ragdolla, gdy nie żyjesz",
+    "ragdoll.blocked_restrained": "Nie możesz użyć ragdolla, gdy jesteś skrępowany lub przytrzymywany",
+    "ragdoll.blocked_water": "Nie możesz użyć ragdolla podczas pływania",
+    "ragdoll.blocked_vehicle": "Nie możesz użyć ragdolla w pojeździe",
+    "ragdoll.blocked_mounted": "Nie możesz użyć ragdolla na koniu"
 }
