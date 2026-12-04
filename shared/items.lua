@@ -955,11 +955,7 @@ RSGShared.Items = {
     card_cigcard_veh_c11  = {name = 'card_cigcard_veh_c11',     label = 'Marvels of Travel and Locomotion Nº11',     weight = 0, type = 'item',  image = 's_inv_cigcard_veh_11x.webp',  unique = false,  useable = true,   shouldClose = true , combinable = nil, category = 'card',   description = 'Collectible card for sale or exchange'},
     card_cigcard_veh_c12  = {name = 'card_cigcard_veh_c12',     label = 'Marvels of Travel and Locomotion Nº12',     weight = 0, type = 'item',  image = 's_inv_cigcard_veh_12x.webp',  unique = false,  useable = true,   shouldClose = true , combinable = nil, category = 'card',   description = 'Collectible card for sale or exchange'},
     ---------------------------------------
-<<<<<<< Updated upstream
     outfit_bundle = { name = 'outfit_bundle', label = 'Packed Outfit', weight = 500, type = 'item', image = 'outfit_bundle.png', unique = true, useable = true, shouldClose = true, description = 'A folded set of clothes. Use it to change into this outfit.', category = 'clothing' },
     ---------------------------------------
     contract_paper = { name = 'contract_paper', label = 'Contract Paper', weight = 10, type = 'item', image = 'contract_paper.png', unique = true, useable = true, shouldClose = true, description = 'A signed contract', category = 'document' },
-=======
-    contract_paper = { name = 'contract_paper', label = 'Contract Paper', weight = 10, type = 'item', image = 'contract_paper.webp', unique = true, useable = true, shouldClose = true, description = 'A signed contract', category = 'document' },
->>>>>>> Stashed changes
 }
