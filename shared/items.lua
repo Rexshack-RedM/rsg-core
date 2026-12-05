@@ -377,7 +377,7 @@ RSGShared.Items = {
 
     -- medical
     bandage         = { name = 'bandage',       label = 'Bandage',          weight = 100,  type = 'item',  image = 'bandage.webp',       unique = false,  useable = true,  shouldClose = true,  description = 'used to improve your health',            category = 'medical' },
-    bone_bandage    = { name = 'bone_bandage',  label = 'Bone Bandage',     weight = 100,  type = 'item',  image = 'bone_bandage.webp',  unique = false,  useable = true,  shouldClose = true,  description = 'used by medics to wrap bones',           category = 'medical' },
+    arnica_cream    = { name = 'arnica_cream',  label = 'Arnica Cream',     weight = 100,  type = 'item',  image = 'arnica_cream.webp',  unique = false,  useable = true,  shouldClose = true,  description = 'used by medics to treat bruised bones',  category = 'medical' },
     bone_splint     = { name = 'bone_splint',   label = 'Bone Splint',      weight = 100,  type = 'item',  image = 'bone_splint.webp',   unique = false,  useable = true,  shouldClose = true,  description = 'used by medics to splint broken bones',  category = 'medical' },
     fieldbandage    = { name = 'fieldbandage',  label = 'Field Bandage',    weight = 100,  type = 'item',  image = 'fieldbandage.webp',  unique = false,  useable = true,  shouldClose = true,  description = 'patching yourself up',                   category = 'medical' },
     firstaid        = { name = 'firstaid',      label = 'First Aid',        weight = 100,  type = 'item',  image = 'firstaid.webp',      unique = false,  useable = true,  shouldClose = true,  description = 'used by medics to improve your health',  category = 'medical' },
