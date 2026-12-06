@@ -956,4 +956,6 @@ RSGShared.Items = {
     outfit_bundle = { name = 'outfit_bundle', label = 'Packed Outfit', weight = 500, type = 'item', image = 'outfit_bundle.webp', unique = true, useable = true, shouldClose = true, description = 'A folded set of clothes. Use it to change into this outfit.', category = 'clothing' },
     ---------------------------------------
     contract_paper = { name = 'contract_paper', label = 'Contract Paper', weight = 10, type = 'item', image = 'contract_paper.webp', unique = true, useable = true, shouldClose = true, description = 'A signed contract', category = 'document' },
+    ---------------------------------------
+    scratchcard = { name = 'scratchcard', label = 'Scratch Card', weight = 10, type = 'item', image = 'scratchcard.webp', unique = false, useable = true, shouldClose = true, description = 'A Frontier Fortune scratch card. Match three to win.', category = 'misc' },
 }
