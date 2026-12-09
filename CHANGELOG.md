@@ -2,6 +2,11 @@
 
 All notable changes to rsg-core. Newest first.
 
+## 3.8.1
+
+### Fixed
+- `/tpm` no longer leaves the player floating at z 1000 or fails with "no ground found" on long teleports (issue #77). The ground search now holds the streaming focus at a few anchor heights long enough for collision to load, waits for terrain to settle on long jumps, and the screen fades out while it searches. The fall-through watchdog only acts at the destination.
+
 ## 3.8.0
 
 ### Added

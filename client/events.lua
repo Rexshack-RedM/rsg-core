@@ -2,7 +2,7 @@
 local function PlacePedOnGroundProperly(ped, coord)
     local found, groundz, normal = GetGroundZAndNormalFor_3dCoord(coord.x, coord.y, coord.z)
     if found then
-        SetEntityCoordsNoOffset(ped, coord.x, coord.y, groundz + normal.z, true)
+        SetEntityCoordsNoOffset(ped, coord.x, coord.y, groundz + (normal and normal.z or 0.5), false, false, false)
     end
 end
 
@@ -42,33 +42,72 @@ end)
 -- Teleport Commands
 
 -- /tpm safeguards: the destination is usually unstreamed, so the heightmap Z can be below the real ground.
--- We freeze the entity, stream the area in, probe for real ground from above, and only then place it.
+-- We fade out, freeze the entity, hold the streaming focus at a few anchor heights long enough for collision
+-- to load, probe for real ground from above, and only then place it.
 -- On failure the player is returned to where they started instead of falling under the map.
 local tpmBusy = false
 
-local function RequestGroundAt(entity, x, y)
-    local startZ = 1000.0
-    local deadline = GetGameTimer() + 8000
-    local z = startZ
-    while GetGameTimer() < deadline do
-        SetEntityCoordsNoOffset(entity, x, y, z, false, false, false)
-        RequestCollisionAtCoord(x, y, z)
-        SetFocusPosAndVel(x, y, z, 0.0, 0.0, 0.0)
-        Wait(0)
-        local found, groundZ = GetGroundZFor_3dCoord(x, y, z, false)
+-- Sweep downwards from maxZ and return the first (highest) ground found at x,y.
+local function ProbeGroundZ(x, y, maxZ)
+    for h = maxZ or 1000.0, -50.0, -25.0 do
+        local found, groundZ = GetGroundZAndNormalFor_3dCoord(x, y, h + 0.0)
+        if not found then
+            found, groundZ = GetGroundZFor_3dCoord(x, y, h + 0.0, false)
+        end
         if found and groundZ and groundZ > -150.0 then
-            -- make sure collision is really there before trusting the value
-            local tries = 0
-            while not HasCollisionLoadedAroundEntity(entity) and tries < 50 do
-                RequestCollisionAtCoord(x, y, groundZ)
-                Wait(20)
-                tries = tries + 1
-            end
             return groundZ
         end
-        z = z - 25.0
-        if z < -100.0 then z = startZ end -- sweep again; the world may have streamed in meanwhile
     end
+    return nil
+end
+
+local function RequestGroundAt(entity, x, y, isFar)
+    local anchors = { 100.0, 260.0, 420.0, 40.0 }
+    local deadline = GetGameTimer() + 8000
+
+    for _, anchorZ in ipairs(anchors) do
+        if GetGameTimer() >= deadline then break end
+
+        -- keep the focus still at this anchor so the game has time to stream collision in
+        SetEntityCoordsNoOffset(entity, x, y, anchorZ, false, false, false)
+        SetFocusPosAndVel(x, y, anchorZ, 0.0, 0.0, 0.0)
+        RequestCollisionAtCoord(x, y, anchorZ)
+        if isFar then Wait(150) end
+
+        local bandDeadline = math.min(deadline, GetGameTimer() + 1500)
+        while GetGameTimer() < bandDeadline do
+            RequestCollisionAtCoord(x, y, anchorZ)
+            local groundZ = ProbeGroundZ(x, y, 1000.0)
+            if groundZ then
+                SetEntityCoordsNoOffset(entity, x, y, groundZ + 1.0, false, false, false)
+                SetFocusPosAndVel(x, y, groundZ, 0.0, 0.0, 0.0)
+                RequestCollisionAtCoord(x, y, groundZ)
+
+                -- make sure collision is really there before trusting the value
+                local tries = 0
+                while not HasCollisionLoadedAroundEntity(entity) and tries < 60 do
+                    RequestCollisionAtCoord(x, y, groundZ)
+                    Wait(25)
+                    tries = tries + 1
+                end
+
+                -- long jumps: give terrain meshes / MLOs a moment to settle, then re-probe
+                if isFar then
+                    local settleEnd = GetGameTimer() + 500
+                    while GetGameTimer() < settleEnd do
+                        RequestCollisionAtCoord(x, y, groundZ)
+                        Wait(50)
+                    end
+                end
+
+                local refinedZ = ProbeGroundZ(x, y, groundZ + 50.0)
+                if refinedZ then groundZ = refinedZ end
+                return groundZ
+            end
+            Wait(50)
+        end
+    end
+
     return nil
 end
 
@@ -84,6 +123,14 @@ local function SafeTeleport(x, y, z, h, successTitle)
     local mount = GetMount(ped)
     local entity = (vehicle ~= 0 and vehicle) or (mount and mount ~= 0 and mount) or ped
     local startCoords = GetEntityCoords(entity)
+    local isFar = #(vector2(startCoords.x, startCoords.y) - vector2(x, y)) > 120.0
+
+    -- hide the ground search (the entity is moved to anchor heights while streaming)
+    local doFade = (not z) or isFar
+    if doFade then
+        DoScreenFadeOut(150)
+        Wait(200)
+    end
 
     FreezeEntityPosition(entity, true)
     SetEntityInvincible(ped, true)
@@ -98,10 +145,11 @@ local function SafeTeleport(x, y, z, h, successTitle)
         local deadline = GetGameTimer() + 5000
         while not HasCollisionLoadedAroundEntity(entity) and GetGameTimer() < deadline do
             RequestCollisionAtCoord(x, y, z)
-            Wait(20)
+            Wait(25)
         end
+        if isFar then Wait(350) end
     else
-        groundZ = RequestGroundAt(entity, x, y)
+        groundZ = RequestGroundAt(entity, x, y, isFar)
     end
 
     if groundZ then
@@ -126,15 +174,17 @@ local function SafeTeleport(x, y, z, h, successTitle)
     FreezeEntityPosition(entity, false)
     SetEntityInvincible(ped, false)
     if entity ~= ped then SetEntityInvincible(entity, false) end
+    if doFade then DoScreenFadeIn(300) end
 
     if groundZ and not z then
-        -- watchdog: if we still dropped below the ground, snap back up to the ground we found
+        -- watchdog: if we still dropped below the ground at the destination, snap back up to the ground we found
         CreateThread(function()
             for _ = 1, 10 do
                 Wait(300)
+                if not DoesEntityExist(entity) then break end
                 local pos = GetEntityCoords(entity)
-                if pos.z < groundZ - 5.0 then
-                    SetEntityCoordsNoOffset(entity, x, y, groundZ + 1.5, false, false, false)
+                if #(vector2(pos.x, pos.y) - vector2(x, y)) < 5.0 and pos.z < groundZ - 5.0 then
+                    SetEntityCoordsNoOffset(entity, pos.x, pos.y, groundZ + 1.5, false, false, false)
                 end
             end
         end)
