@@ -28,7 +28,7 @@ rsg-core has no ox_lib dependency or compatibility code. Notifications, callback
 
 ## Language / Locales
 
-Translations live in `locales/*.json`. Supported languages: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`.
+Translations live in `locales/*.json`. Supported languages: `en`, `de`, `el`, `es`, `fr`, `ja`, `nl`, `pl`, `pt-br`, `ro`, `ru`, `zh-cn`, `zh-tw`.
 
 ```cfg
 setr rsg:locale en   # falls back to ox:locale, then en

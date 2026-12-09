@@ -129,7 +129,7 @@ GetLocaleLanguage()                        -- 'en'
 - `"${other.key}"` inside a string is substituted.
 - Missing keys fall back to `en.json`, then to the key itself.
 - Locale files support nested keys and `${key}` references.
-- Server standard languages: `en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru`.
+- Server standard languages: `en, de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw`.
 
 ---
 
@@ -1506,7 +1506,7 @@ A minimal but complete resource that follows every convention in this document: 
 rsg-example/
 ├── fxmanifest.lua
 ├── shared/config.lua
-├── locales/en.json        (plus de, el, es, fr, ja, nl, pl, pt-br, ro, ru with the same keys)
+├── locales/en.json        (plus de, el, es, fr, ja, nl, pl, pt-br, ro, ru, zh-cn, zh-tw with the same keys)
 ├── client/client.lua
 └── server/server.lua
 ```
