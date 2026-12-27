@@ -2,7 +2,7 @@
 
 # rsg-core
 
-> Version **3.8.0**
+> Version **3.8.2**
 
 The core framework for RSG RedM servers: players, characters, money, jobs (with built-in multi-job), gangs, permissions, commands, callbacks, notifications and shared data.
 

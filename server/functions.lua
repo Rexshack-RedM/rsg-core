@@ -475,15 +475,19 @@ end
 ---@return ...
 function RSGCore.Functions.AwaitClientCallback(name, source, timeout, ...)
     local p = promise.new()
-    local key = sendClientCallback(name, source, function(...)
+    local key
+    key = sendClientCallback(name, source, function(...)
+        if key then RSGCore.ClientAwaits[key] = nil end
         p:resolve(table.pack(...))
     end, ...)
+    RSGCore.ClientAwaits[key] = p -- playerDropped resolves it, so the caller never hangs on a player who left
 
     timeout = timeout == nil and 10000 or timeout
     if timeout and timeout > 0 then
         SetTimeout(timeout, function()
             if RSGCore.ClientCallbacks[key] then
                 RSGCore.ClientCallbacks[key] = nil
+                RSGCore.ClientAwaits[key] = nil
                 print(('^3[rsg-core] client callback "%s" for %s timed out after %dms^7'):format(name, source, timeout))
                 p:resolve(table.pack())
             end

@@ -49,11 +49,6 @@ local function getInventoryMoney(playerData)
     return money
 end
 
-local function refreshInventory(src)
-    if Player(src).state.inv_busy then
-        TriggerClientEvent('rsg-inventory:client:updateInventory', src)
-    end
-end
 
 local function removeItems(player, itemName, amountToRemove, reason)
     for _, item in ipairs(player.Functions.GetItemsByName(itemName) or {}) do
@@ -115,7 +110,6 @@ local function handleAddMoney(src, moneytype, amount)
         if amount > 0 then
             giveMoneyItem(player, moneyItems.gold.unit, amount)
         end
-        refreshInventory(src)
         return
     end
 
@@ -128,7 +122,6 @@ local function handleAddMoney(src, moneytype, amount)
         giveMoneyItem(player, moneyItems[moneytype].cent, cents)
     end
 
-    refreshInventory(src)
 end
 
 local function handleRemoveMoney(src, moneytype, amount)
@@ -140,7 +133,6 @@ local function handleRemoveMoney(src, moneytype, amount)
     if moneytype == 'gold' then
         if inventoryMoney.gold < amount then return false end
         removeItems(player, moneyItems.gold.unit, amount)
-        refreshInventory(src)
         return true
     end
 
@@ -173,7 +165,6 @@ local function handleRemoveMoney(src, moneytype, amount)
         giveMoneyItem(player, centName, changeInCents) 
     end
 
-    refreshInventory(src)
 
     return true
 end
@@ -191,7 +182,6 @@ local function handleSetMoney(src, moneytype, amount)
     if moneytype == 'gold' then
         removeAllItems(moneyItems.gold.unit)
         if amount > 0 then giveMoneyItem(player, moneyItems.gold.unit, amount) end
-        refreshInventory(src)
         return
     end
 
@@ -203,7 +193,6 @@ local function handleSetMoney(src, moneytype, amount)
     if dollars > 0 then giveMoneyItem(player, moneyItems[moneytype].dollar, dollars) end
     if cents > 0 then giveMoneyItem(player, moneyItems[moneytype].cent, cents) end
 
-    refreshInventory(src)
 end
 
 -----------------------------------------------------------------

@@ -375,8 +375,7 @@ function RSGCore.Functions.StartParticleAtCoord(dict, ptName, looped, coords, ro
     coords = type(coords) == 'table' and vec3(coords.x, coords.y, coords.z) or coords or GetEntityCoords(PlayerPedId())
 
     RSGCore.Functions.RequestNamedPtfxAsset(dict)
-    UseParticleFxAssetNextCall(dict)
-    SetPtfxAssetNextCall(dict)
+    UseParticleFxAsset(dict)
     local particleHandle
     if looped then
         particleHandle = StartParticleFxLoopedAtCoord(ptName, coords.x, coords.y, coords.z, rot.x, rot.y, rot.z, scale or 1.0, false, false, false, false)
@@ -401,7 +400,7 @@ end
 ---@deprecated use ParticleFx natives directly
 function RSGCore.Functions.StartParticleOnEntity(dict, ptName, looped, entity, bone, offset, rot, scale, alpha, color, evolution, duration)
     RSGCore.Functions.RequestNamedPtfxAsset(dict)
-    UseParticleFxAssetNextCall(dict)
+    UseParticleFxAsset(dict)
     local particleHandle = nil
     ---@cast bone number
     local pedBoneIndex = bone and GetPedBoneIndex(entity, bone) or 0

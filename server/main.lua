@@ -2,6 +2,7 @@ RSGCore = {}
 RSGCore.Config = RSGConfig
 RSGCore.Shared = RSGShared
 RSGCore.ClientCallbacks = {}
+RSGCore.ClientAwaits = {}
 RSGCore.ServerCallbacks = {}
 
 exports('GetCoreObject', function()

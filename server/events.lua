@@ -16,7 +16,14 @@ AddEventHandler('playerDropped', function(reason)
     -- drop async client callbacks this player will never answer
     local prefix = RSGCore.Functions.ClientCallbackKey(src, '')
     for key in pairs(RSGCore.ClientCallbacks) do
-        if key:sub(1, #prefix) == prefix then RSGCore.ClientCallbacks[key] = nil end
+        if key:sub(1, #prefix) == prefix then
+            RSGCore.ClientCallbacks[key] = nil
+            local waiting = RSGCore.ClientAwaits[key]
+            if waiting then
+                RSGCore.ClientAwaits[key] = nil
+                waiting:resolve(table.pack())
+            end
+        end
     end
     local Player = RSGCore.Players[src]
     if not Player then return end

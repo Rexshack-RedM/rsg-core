@@ -1,6 +1,6 @@
 # rsg-core Developer Documentation
 
-> Version **3.8.0** · RedM · Lua 5.4 · Depends only on `oxmysql`
+> Version **3.8.2** · RedM · Lua 5.4 · Depends only on `oxmysql`
 > rsg-core has no **ox_lib** dependency and no ox_lib compatibility code: notifications, callbacks, progress bars, text UI, prompts, locales, `require` and asset loaders are all built in.
 
 ---
@@ -1026,7 +1026,6 @@ Both setters return `false` if an argument is missing.
 | Event | Sent | Payload |
 |---|---|---|
 | `rsg-log:server:CreateLog` | server `TriggerEvent` | `name, title, color, message, tagEveryone?`. Handled by your log resource (rsg-essentials) |
-| `rsg-inventory:client:updateInventory` | to a client | none; sent after money items are reconciled |
 | `chat:addMessage`, `chat:addSuggestions`, `chat:removeSuggestion` | to a client | standard chat resource events, used for command output and help |
 
 ```lua

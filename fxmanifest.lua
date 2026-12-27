@@ -5,7 +5,7 @@ game 'rdr3'
 lua54 'yes'
 
 description 'rsg-core'
-version '3.8.1'
+version '3.8.2'
 
 shared_scripts {
     'shared/table.lua',

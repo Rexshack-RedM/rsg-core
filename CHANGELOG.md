@@ -2,6 +2,15 @@
 
 All notable changes to rsg-core. Newest first.
 
+## 3.8.2
+
+### Fixed
+- `AwaitClientCallback` no longer leaves the calling script waiting forever when the player disconnects before answering.
+- `StartParticleAtCoord` and `StartParticleOnEntity` called natives that do not exist in RedM and always failed.
+
+### Removed
+- Dead inventory refresh event in `server/moneyitems.lua`; nothing has listened to it since rsg-inventory was rewritten.
+
 ## 3.8.1
 
 ### Fixed
